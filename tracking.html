@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking DO - SITTA UT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+</head>
+<body>
+<div id="app" class="container">
+    <div class="nav-bar">
+        <h2>Tracking Delivery Order</h2>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="stok.html">Stok</a>
+            <a href="tracking.html" class="active">Tracking DO</a>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div>
+            <div class="filter-box">
+                <h3>Cek Status Pengiriman</h3>
+                <div class="form-group">
+                    <label>Masukkan Nomor DO:</label>
+                    <input type="text" v-model="searchKeyword" placeholder="Contoh: DO2025-001">
+                </div>
+                <button class="btn btn-primary" @click="cariDO">Lacak Paket</button>
+            </div>
+
+            <div v-if="trackingResult" class="form-box">
+                <h3>Hasil Penelusuran: {{ trackingResult.nim }}</h3>
+                <p><strong>Nama:</strong> {{ trackingResult.nama }}</p>
+                <p><strong>Status:</strong> <span class="status-warning">{{ trackingResult.status }}</span></p>
+                <p><strong>Ekspedisi:</strong> {{ trackingResult.ekspedisi }}</p>
+                <p><strong>Total:</strong> Rp {{ trackingResult.total.toLocaleString() }}</p>
+
+                <hr>
+                <h4>Riwayat Perjalanan</h4>
+                <div class="timeline">
+                    <div class="timeline-item" v-for="log in trackingResult.perjalanan">
+                        <small>{{ log.waktu }}</small>
+                        <p>{{ log.keterangan }}</p>
+                    </div>
+                </div>
+            </div>
+            <div v-else-if="hasSearched" class="form-box">
+                <p class="status-danger">Nomor DO tidak ditemukan.</p>
+            </div>
+        </div>
+
+        <div>
+            <div class="form-box">
+                <h3>Input Delivery Order Baru</h3>
+                <form @submit.prevent="simpanDO">
+                    <div class="form-group">
+                        <label>Nomor DO (Otomatis)</label>
+                        <input type="text" v-model="formDO.nomorDO" readonly style="background: #eee;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>NIM</label>
+                        <input type="text" v-model="formDO.nim" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nama Mahasiswa</label>
+                        <input type="text" v-model="formDO.nama" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ekspedisi</label>
+                        <select v-model="formDO.ekspedisi" required>
+                            <option v-for="kirim in pengirimanList" :value="kirim.kode">{{ kirim.nama }}</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pilih Paket Bahan Ajar</label>
+                        <select v-model="formDO.paketKode" required>
+                            <option disabled value="">-- Pilih Paket --</option>
+                            <option v-for="p in paketList" :value="p.kode">
+                                {{ p.kode }} - {{ p.nama }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div v-if="selectedPaketDetail" class="status-aman mb-2" style="margin-bottom: 15px;">
+                        <small>Isi Paket: {{ selectedPaketDetail.isi.join(", ") }}</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tanggal Kirim</label>
+                        <input type="date" v-model="formDO.tanggalKirim" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Total Harga</label>
+                        <input type="text" :value="'Rp ' + formDO.total.toLocaleString()" readonly style="background: #eee; font-weight: bold;">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Buat Pesanan DO</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="main-footer">
+    &copy; 2025 SITTA Universitas Terbuka. All Rights Reserved.
+</footer>
+
+<script src="js/tracking-app.js"></script>
+</body>
+</html>

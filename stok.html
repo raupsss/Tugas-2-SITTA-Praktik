@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Bahan Ajar - SITTA UT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+</head>
+<body>
+<div id="app"> <div class="container">
+    <div class="nav-bar">
+        <h2>Stok Bahan Ajar</h2>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="stok.html" class="active">Stok</a>
+            <a href="tracking.html">Tracking DO</a>
+        </div>
+    </div>
+
+    <div class="filter-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h3>Filter & Data</h3>
+            <button class="btn btn-primary" @click="bukaModalTambah">+ Tambah Data Baru</button>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <label>Filter UT-Daerah:</label>
+                <select v-model="filterUpbjj">
+                    <option value="">Semua Daerah</option>
+                    <option v-for="loc in upbjjList" :value="loc">{{ loc }}</option>
+                </select>
+            </div>
+            <div v-if="filterUpbjj">
+                <label>Filter Kategori:</label>
+                <select v-model="filterKategori">
+                    <option value="">Semua Kategori</option>
+                    <option v-for="kat in kategoriList" :value="kat">{{ kat }}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-2" style="display: flex; align-items: center; justify-content: space-between;">
+            <label>
+                <input type="checkbox" v-model="onlyReorder">
+                Tampilkan yang perlu Re-order (Menipis/Kosong)
+            </label>
+            <button class="btn btn-secondary" @click="resetFilter">Reset Filter</button>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th class="sortable" @click="sortBy('kode')">
+                <div class="th-content">Kode <span :class="getArrowClass('kode')"></span></div>
+            </th>
+            <th class="sortable" @click="sortBy('judul')">
+                <div class="th-content">Judul <span :class="getArrowClass('judul')"></span></div>
+            </th>
+            <th class="sortable" @click="sortBy('kategori')">
+                <div class="th-content">Kategori <span :class="getArrowClass('kategori')"></span></div>
+            </th>
+            <th class="sortable" @click="sortBy('upbjj')">
+                <div class="th-content">UPBJJ <span :class="getArrowClass('upbjj')"></span></div>
+            </th>
+            <th class="sortable" @click="sortBy('lokasiRak')">
+                <div class="th-content">Rak <span :class="getArrowClass('lokasiRak')"></span></div>
+            </th>
+            <th class="sortable" @click="sortBy('qty')">
+                <div class="th-content">Qty <span :class="getArrowClass('qty')"></span></div>
+            </th>
+            <th class="sortable" @click="sortBy('safety')">
+                <div class="th-content">Safety <span :class="getArrowClass('safety')"></span></div>
+            </th>
+            <th class="sortable" @click="sortBy('status')">
+                <div class="th-content">Status <span :class="getArrowClass('status')"></span></div>
+            </th>
+            <th>Catatan</th>
+            <th>Aksi</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="(item, index) in processedStok" :key="item.kode">
+            <td>{{ item.kode }}</td>
+            <td>{{ item.judul }}</td>
+            <td>{{ item.kategori }}</td>
+            <td>{{ item.upbjj }}</td>
+            <td>{{ item.lokasiRak }}</td>
+            <td>{{ item.qty }}</td>
+            <td>{{ item.safety }}</td>
+            <td>
+                            <span :class="getStatusClass(item.qty, item.safety)">
+                                {{ getStatusText(item.qty, item.safety) }}
+                            </span>
+            </td>
+            <td v-html="item.catatanHTML"></td>
+            <td style="min-width: 120px;">
+                <button class="btn btn-sm btn-warning" @click="editData(item)">Edit</button>
+                <button class="btn btn-sm btn-danger" @click="hapusData(item)">Hapus</button>
+            </td>
+        </tr>
+        <tr v-if="processedStok.length === 0">
+            <td colspan="10" style="text-align:center;">Data tidak ditemukan.</td>
+        </tr>
+        </tbody>
+    </table>
+</div> <div v-if="showModal" class="modal-overlay">
+    <div class="modal-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3>{{ isEditMode ? 'Edit Data Stok' : 'Tambah Stok Baru' }}</h3>
+            <span style="cursor: pointer; font-size: 24px;" @click="tutupModal">&times;</span>
+        </div>
+
+        <form @submit.prevent="simpanData">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Kode Barang</label>
+                    <input type="text" v-model="form.kode" required placeholder="Contoh: MKDU4111" :disabled="isEditMode">
+                </div>
+                <div class="form-group">
+                    <label>Judul</label>
+                    <input type="text" v-model="form.judul" required>
+                </div>
+                <div class="form-group">
+                    <label>UPBJJ</label>
+                    <select v-model="form.upbjj" required>
+                        <option v-for="loc in upbjjList" :value="loc">{{ loc }}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select v-model="form.kategori" required>
+                        <option v-for="kat in kategoriList" :value="kat">{{ kat }}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Stok (Qty)</label>
+                    <input type="number" v-model.number="form.qty" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Safety Stock</label>
+                    <input type="number" v-model.number="form.safety" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Lokasi Rak</label>
+                    <input type="text" v-model="form.lokasiRak" required>
+                </div>
+                <div class="form-group">
+                    <label>Catatan (HTML)</label>
+                    <input type="text" v-model="form.catatanHTML" placeholder="<b>Bold</b>">
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; text-align: right;">
+                <button type="button" class="btn btn-secondary" @click="tutupModal">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <footer class="main-footer">
+        &copy; 2025 SITTA Universitas Terbuka. All Rights Reserved.
+    </footer>
+</div>
+
+<script src="js/stok-app.js"></script>
+</body>
+</html>

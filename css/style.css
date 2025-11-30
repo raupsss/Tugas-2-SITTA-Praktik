@@ -1,0 +1,163 @@
+/* --- CSS Update: css/style.css --- */
+
+/* Reset & Layout Utama agar Footer selalu di bawah */
+/* --- Tambahkan/Update di css/style.css --- */
+
+/* Reset body agar footer sticky di bawah */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Container Umum */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    /* Penting: Agar container bisa memanjang mengisi ruang kosong */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Khusus Halaman Home: Centering */
+.home-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Tengah Vertikal */
+    align-items: center;     /* Tengah Horizontal */
+    flex: 1;                 /* Mengisi sisa ruang antara header (jika ada) dan footer */
+}
+
+/* Styling Welcome Box */
+.welcome-box {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.welcome-box img {
+    margin-bottom: 20px;
+}
+
+.welcome-box h1 {
+    margin-bottom: 10px;
+    color: #0056b3;
+}
+
+.welcome-box p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-links .btn {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Animasi Masuk */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer Styles (Req 1) */
+.main-footer {
+    background-color: #0056b3;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: auto; /* Dorong ke paling bawah */
+    font-size: 0.9em;
+}
+
+/* Sorting Arrow Alignment (Req 3) */
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+    /* Menggunakan Flexbox agar teks dan panah sejajar rapi */
+    display: table-cell; /* Reset display table cell jika tertimpa */
+}
+/* Wrapper di dalam TH agar flex bekerja untuk alignment */
+.th-content {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Jarak antara teks dan panah */
+}
+.arrow { display: inline-block; width: 10px; font-size: 10px; transition: transform 0.2s; }
+.arrow.asc::after { content: '▲'; }
+.arrow.desc::after { content: '▼'; }
+
+/* Modal / Pop-up Styles (Req 2) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Background gelap transparan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Style dasar lainnya tetap sama seperti sebelumnya... */
+.nav-bar { background: #fff; padding: 15px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+.nav-bar a { text-decoration: none; color: #333; font-weight: bold; margin-right: 15px; }
+.nav-bar a.active { color: #0056b3; border-bottom: 2px solid #0056b3; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+th { background-color: #0056b3; color: white; }
+tr:hover { background-color: #f1f1f1; }
+.status-aman { background-color: #d4edda; color: #155724; padding: 5px 10px; border-radius: 4px; font-weight: bold; }
+.status-warning { background-color: #fff3cd; color: #856404; padding: 5px 10px; border-radius: 4px; font-weight: bold; }
+.status-danger { background-color: #f8d7da; color: #721c24; padding: 5px 10px; border-radius: 4px; font-weight: bold; }
+.filter-box, .form-box { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; }
+input[type="text"], input[type="number"], select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+.btn { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-primary { background-color: #0056b3; color: white; }
+.btn-secondary { background-color: #6c757d; color: white; }
+.btn-danger { background-color: #dc3545; color: white; }
+.btn-warning { background-color: #ffc107; color: #000; }
+.btn-sm { padding: 5px 10px; font-size: 12px; margin-right: 5px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+h1, h2, h3 { color: #0056b3; margin-top: 0; }
+.mt-2 { margin-top: 10px; }
