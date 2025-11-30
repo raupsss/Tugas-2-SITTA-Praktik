@@ -1,35 +1,25 @@
-/* --- CSS Update: css/style.css --- */
-
-/* Reset & Layout Utama agar Footer selalu di bawah */
-/* --- Tambahkan/Update di css/style.css --- */
-
-/* Reset body agar footer sticky di bawah */
 body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
-/* Container Umum */
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
-    /* Penting: Agar container bisa memanjang mengisi ruang kosong */
     width: 100%;
     box-sizing: border-box;
 }
 
-/* Khusus Halaman Home: Centering */
 .home-container {
     display: flex;
     flex-direction: column;
-    justify-content: center; /* Tengah Vertikal */
-    align-items: center;     /* Tengah Horizontal */
-    flex: 1;                 /* Mengisi sisa ruang antara header (jika ada) dan footer */
+    justify-content: center;
+    align-items: center;
+    flex: 1;
 }
 
-/* Styling Welcome Box */
 .welcome-box {
     background: white;
     padding: 40px;
@@ -67,7 +57,6 @@ body {
     box-sizing: border-box;
 }
 
-/* Animasi Masuk */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -79,41 +68,36 @@ body {
     }
 }
 
-/* Footer Styles (Req 1) */
 .main-footer {
     background-color: #0056b3;
     color: white;
     text-align: center;
     padding: 15px 0;
-    margin-top: auto; /* Dorong ke paling bawah */
+    margin-top: auto;
     font-size: 0.9em;
 }
 
-/* Sorting Arrow Alignment (Req 3) */
 th.sortable {
     cursor: pointer;
     user-select: none;
-    /* Menggunakan Flexbox agar teks dan panah sejajar rapi */
-    display: table-cell; /* Reset display table cell jika tertimpa */
+    display: table-cell;
 }
-/* Wrapper di dalam TH agar flex bekerja untuk alignment */
 .th-content {
     display: flex;
     align-items: center;
-    gap: 8px; /* Jarak antara teks dan panah */
+    gap: 8px;
 }
 .arrow { display: inline-block; width: 10px; font-size: 10px; transition: transform 0.2s; }
 .arrow.asc::after { content: '▲'; }
 .arrow.desc::after { content: '▼'; }
 
-/* Modal / Pop-up Styles (Req 2) */
 .modal-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Background gelap transparan */
+    background-color: rgba(0, 0, 0, 0.5);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -137,7 +121,6 @@ th.sortable {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Style dasar lainnya tetap sama seperti sebelumnya... */
 .nav-bar { background: #fff; padding: 15px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
 .nav-bar a { text-decoration: none; color: #333; font-weight: bold; margin-right: 15px; }
 .nav-bar a.active { color: #0056b3; border-bottom: 2px solid #0056b3; }

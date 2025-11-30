@@ -4,13 +4,11 @@ var app = new Vue({
         upbjjList: ["Jakarta", "Surabaya", "Makassar", "Padang", "Denpasar", "Bogor"],
         kategoriList: ["MK Wajib", "MK Pilihan", "Praktikum", "Problem-Based"],
 
-        // (Req 4) Menambahkan 10 Data Dummy Baru
         stok: [
             { kode: "EKMA4116", judul: "Pengantar Manajemen", kategori: "MK Wajib", upbjj: "Jakarta", lokasiRak: "R1-A3", harga: 65000, qty: 28, safety: 20, catatanHTML: "<em>Edisi 2024, cetak ulang</em>" },
             { kode: "EKMA4115", judul: "Pengantar Akuntansi", kategori: "MK Wajib", upbjj: "Jakarta", lokasiRak: "R1-A4", harga: 60000, qty: 7, safety: 15, catatanHTML: "<strong>Cover baru</strong>" },
             { kode: "BIOL4201", judul: "Biologi Umum (Praktikum)", kategori: "Praktikum", upbjj: "Surabaya", lokasiRak: "R3-B2", harga: 80000, qty: 12, safety: 10, catatanHTML: "Butuh <u>pendingin</u> untuk kit basah" },
             { kode: "FISIP4001", judul: "Dasar-Dasar Sosiologi", kategori: "MK Pilihan", upbjj: "Makassar", lokasiRak: "R2-C1", harga: 55000, qty: 2, safety: 8, catatanHTML: "Stok <i>menipis</i>, prioritaskan reorder" },
-            // Data Baru
             { kode: "STAT4111", judul: "Statistik Sosial", kategori: "MK Wajib", upbjj: "Bogor", lokasiRak: "R5-A1", harga: 55000, qty: 45, safety: 10, catatanHTML: "" },
             { kode: "ADPU4410", judul: "Kebijakan Publik", kategori: "MK Pilihan", upbjj: "Padang", lokasiRak: "R2-B3", harga: 62000, qty: 5, safety: 10, catatanHTML: "<span style='color:red'>Best Seller</span>" },
             { kode: "PANG4322", judul: "Teknologi Pangan", kategori: "Praktikum", upbjj: "Denpasar", lokasiRak: "R4-C2", harga: 75000, qty: 15, safety: 5, catatanHTML: "" },
@@ -23,14 +21,12 @@ var app = new Vue({
             { kode: "ISIP4216", judul: "Metode Penelitian Sosial", kategori: "MK Wajib", upbjj: "Surabaya", lokasiRak: "R6-D2", harga: 59000, qty: 50, safety: 25, catatanHTML: "" }
         ],
 
-        // State UI
         filterUpbjj: "",
         filterKategori: "",
         onlyReorder: false,
         sortKey: 'judul',
         sortDesc: false,
 
-        // Modal State
         showModal: false,
         isEditMode: false,
 
@@ -40,12 +36,10 @@ var app = new Vue({
         processedStok: function() {
             let result = this.stok;
 
-            // Filter
             if (this.filterUpbjj) result = result.filter(item => item.upbjj === this.filterUpbjj);
             if (this.filterUpbjj && this.filterKategori) result = result.filter(item => item.kategori === this.filterKategori);
             if (this.onlyReorder) result = result.filter(item => item.qty < item.safety || item.qty === 0);
 
-            // Sorting
             return result.sort((a, b) => {
                 let valA = a[this.sortKey];
                 let valB = b[this.sortKey];
@@ -97,7 +91,6 @@ var app = new Vue({
             return 'arrow';
         },
 
-        // --- Modal & CRUD Methods ---
         bukaModalTambah() {
             this.form = { kode: "", judul: "", kategori: "", upbjj: "", lokasiRak: "", qty: 0, safety: 0, catatanHTML: "", harga: 0 };
             this.isEditMode = false;
